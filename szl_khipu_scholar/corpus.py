@@ -28,6 +28,13 @@ class ManifestEntry:
     notes: str = ""
 
 
+def _manifest_flag(record: Dict[str, Any], name: str) -> bool:
+    value = record.get(name, False)
+    if not isinstance(value, bool):
+        raise ValueError(f"{name} must be a JSON boolean")
+    return value
+
+
 def load_manifest(path: Union[str, Path]) -> List[ManifestEntry]:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if isinstance(data, dict):
@@ -38,8 +45,8 @@ def load_manifest(path: Union[str, Path]) -> List[ManifestEntry]:
             doc_id=d["doc_id"],
             sha256=d["sha256"],
             license=d.get("license", "unknown"),
-            trained=bool(d.get("trained", False)),
-            disputed=bool(d.get("disputed", False)),
+            trained=_manifest_flag(d, "trained"),
+            disputed=_manifest_flag(d, "disputed"),
             title=d.get("title", ""),
             source_url=d.get("source_url", ""),
             notes=d.get("notes", ""),
