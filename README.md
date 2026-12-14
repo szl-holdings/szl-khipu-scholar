@@ -6,6 +6,10 @@ Khipu Scholar is the scholarly-data product of the [SZL Holdings](https://github
 
 **Artifact:** Python package + receipts API + explorer front end · **License:** Apache-2.0 · **Doctrine:** v11
 
+## Scope and data boundary
+
+Clinical scope is UNKNOWN. The excerpt does not establish that the repository is non-clinical, does not state whether PHI or patient data are accepted, and does not state that the data are synthetic-only. Only open-access work under permissive terms enters the corpus. Copyrighted monographs are catalogued but never trained on, and each corpus document is sha256-pinned. Disputed attributions, including the ALBA claim, are labels rather than ground truth.
+
 ## What is here
 
 | Layer | Status | Evidence |
@@ -32,6 +36,15 @@ Every autonomous or model-assisted step in this product line signs its work: tra
 Monetization path (staged, owner-gated): metered inference through the estate's x402 pattern ([szl-inference-gateway](https://github.com/szl-holdings/szl-inference-gateway)), a receipts-verification API service, and corpus/QA tooling. Cloudflare deployment wiring is staged under `cloudflare/`.
 
 ## For developers
+
+## What this is NOT
+
+- It does not claim khipu decipherment. Its models are structure and scholar auxiliary models, and decipherment remains open scholarship.
+- Its integrity and QA schema/count checks do not establish source accuracy, archaeological facts, model quality, or held-out performance.
+- Its sibling arithmetic corpus is a separate, partial projection, not a complete physical description.
+- Its signatures do not establish lane authorization. No lane key is pinned or endorsed, none is AUTHORIZED, and a valid signature shows only that the receipt was signed by the key it carries.
+- Its receipt signatures do not prevent re-signing by a writer. Anyone able to write a receipt could re-sign altered content, and it would verify the same way.
+- Its 4B adapter is not released in the excerpt; its status is TRAINING.
 
 ```bash
 git clone https://github.com/szl-holdings/szl-khipu-scholar
