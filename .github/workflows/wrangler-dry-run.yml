@@ -1,0 +1,54 @@
+name: wrangler dry-run
+
+# Proves the Worker config still bundles, without credentials and without deploying.
+# `wrangler deploy --dry-run` builds the bundle locally and never contacts Cloudflare's
+# deploy API. No CLOUDFLARE_API_TOKEN is read. Wiring census GAPS A7: this repo carries a
+# wrangler config but no matching Worker exists in Cloudflare yet (first deploy is a
+# separate owner decision).
+
+on:
+  pull_request:
+    paths:
+      - "cloudflare/**"
+      - ".github/workflows/wrangler-dry-run.yml"
+  push:
+    branches: [main]
+    paths:
+      - "cloudflare/**"
+      - ".github/workflows/wrangler-dry-run.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: cloudflare
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - name: Install locked dependencies (if any)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f pnpm-lock.yaml ]; then corepack enable && pnpm install --frozen-lockfile
+          elif [ -f package-lock.json ]; then npm ci
+          elif [ -f package.json ]; then npm install --no-audit --no-fund
+          else echo "no package.json: bundling with the pinned wrangler only"; fi
+      - name: wrangler deploy --dry-run (no credentials, no deploy)
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ""
+        run: |
+          set -euo pipefail
+          if [ -x node_modules/.bin/wrangler ]; then W=node_modules/.bin/wrangler; else W="npx --yes wrangler@4.54.0"; fi
+          $W deploy --dry-run --config wrangler.toml --outdir "$RUNNER_TEMP/wrangler-dry-run"
+          ls -la "$RUNNER_TEMP/wrangler-dry-run"
