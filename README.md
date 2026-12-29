@@ -37,6 +37,10 @@ Monetization path (staged, owner-gated): metered inference through the estate's 
 
 ## For developers
 
+Python 3.11 or newer is required. Python 3.10 is no longer supported: its
+resolved `filelock` dependency cannot reach the patched 4.3.0 release, which
+requires Python 3.11. Upgrade the interpreter before installing this revision.
+
 ## What this is NOT
 
 - It does not claim khipu decipherment. Its models are structure and scholar auxiliary models, and decipherment remains open scholarship.
