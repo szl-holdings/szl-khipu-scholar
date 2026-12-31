@@ -22,7 +22,7 @@ Honesty constraints: TRANSFER PROBE ONLY. Not a decipherment claim, not evidence
 
 | Source | Civilization | Status | Notes |
 |---|---|---|---|
-| Rhind Mathematical Papyrus (BM 10057/10058), 1927 facsimile + translation (Peet) | Egypt | **ADMITTED** | Internet Archive, Public Domain Mark 1.0 (verified on item 2026-11-19). OCR text 535,229 bytes, sha256 914ad617e0fac06b. Held machine-side pending HF corpus dataset; card: `codices/seeds/rhind-1927-ocr.json` |
+| Rhind Mathematical Papyrus (BM 10057/10058), 1927 Vol. I (Chace, assisted by Manning; bibliography by Archibald) | Egypt | **ADMITTED** (historical open-access designation; local holding and training unverified) | [Internet Archive item](https://archive.org/metadata/TheRhindPapyrusVolume1), Public Domain Mark 1.0 per item metadata. [1927 title page](https://en.wikisource.org/wiki/Page:The_Rhind_Mathematical_Papyrus,_Volume_I.pdf/9). Remote OCR byte identity checked 2026-12-31: 535,229 bytes, SHA-256 `914ad617e0fac06b675cfb651bd41ae5b897b80ffb4cbc68f20e5bd059e5b072`; historical prefix retained in seed card. Local OCR holding not verified; no training admission. Card: `codices/seeds/rhind-1927-ocr.json` |
 | Bakhshali manuscript (MS Sansk. d.14) | India | CATALOGUED_GATED | Bodleian Libraries copyright on images; earliest zero placeholder (folio 16, 224-383 AD carbon-dated). Catalogue only - contact Bodleian before any reproduction |
 | Plimpton 322 + Babylonian math tablets | Babylon | VERIFY | CDLI is open access; confirm per-item license before admission |
 | Moscow Mathematical Papyrus | Egypt | VERIFY | 1930 Struve edition out of scope until scan license confirmed |

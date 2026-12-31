@@ -1,13 +1,21 @@
 {
   "artifact": "rhind-1927-ocr",
   "lane": "szl-codices",
-  "source": "Internet Archive item TheRhindPapyrusVolume1 (1927, Peet facsimile/transcription/translation)",
+  "source": "Internet Archive item TheRhindPapyrusVolume1 (1927, Arnold Buffum Chace, assisted by Henry Parker Manning; bibliography by Raymond Clare Archibald)",
   "url": "https://archive.org/download/TheRhindPapyrusVolume1/The_Rhind_Papyrus_Volume_1_djvu.txt",
   "license_status": "Public Domain Mark 1.0 per IA item metadata, verified 2026-11-19",
   "bytes": 535229,
-  "sha256": "914ad617e0fac06b",
+  "sha256": "914ad617e0fac06b675cfb651bd41ae5b897b80ffb4cbc68f20e5bd059e5b072",
   "date_admitted": "2026-11-19",
   "gate": "ADMITTED_OPEN_ACCESS",
-  "holding": "machine-local (C:/SZL/codices) pending SZLHOLDINGS HF corpus dataset",
-  "doctrine": "catalogued-never-copied applies to all non-admitted sources"
+  "holding": "Local OCR holding not verified on 2026-12-31; no current corpus or HF admission asserted.",
+  "doctrine": "catalogued-never-copied applies to all non-admitted sources",
+  "historical_sha256_prefix": "914ad617e0fac06b",
+  "remote_bytes_verified_date": "2026-12-31",
+  "remote_bytes_verified": true,
+  "local_holding_verified": false,
+  "training_admitted": false,
+  "gate_scope": "Historical open-access source designation only; not a current local-byte or training admission.",
+  "edition_title_page": "https://en.wikisource.org/wiki/Page:The_Rhind_Mathematical_Papyrus,_Volume_I.pdf/9",
+  "source_metadata": "https://archive.org/metadata/TheRhindPapyrusVolume1"
 }
